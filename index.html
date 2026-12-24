@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="把想说的话藏进琴键，用一段旋律打开专属告白。">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="editor.css">
+  <title>见到你，便是三行情诗</title>
+  <link rel="icon" href="./img/title.ico">
+</head>
+<body>
+  <div id="bac" aria-hidden="true">
+    <div class="ambient-palette"></div>
+    <svg class="starfield" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <path id="star-shape" d="M12 1.6 15.1 8.6 22.8 9.4 17 14.6 18.8 22.2 12 18.3 5.2 22.2 7 14.6 1.2 9.4 8.9 8.6Z"/>
+        <path id="spark-shape" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z"/>
+      </defs>
+
+      <path class="constellation-line" d="M-18 168 56 108 130 74 208 112 190 188 116 214 48 188 56 108"/>
+      <use href="#star-shape" class="star-outline" transform="translate(130 74) scale(1.22) rotate(8 12 12)"/>
+      <use href="#star-shape" class="star-solid" transform="translate(208 112) scale(.72) rotate(-12 12 12)"/>
+      <use href="#star-shape" class="star-gold" transform="translate(56 108) scale(.62) rotate(15 12 12)"/>
+      <use href="#star-shape" class="star-outline" transform="translate(48 188) scale(.8) rotate(-8 12 12)"/>
+      <circle class="dot" cx="190" cy="188" r="2.7"/>
+      <circle class="dot" cx="116" cy="214" r="2"/>
+
+      <path class="constellation-line soft" d="M468-16 526 48 614 30 676 98 744 66 786 132"/>
+      <path class="constellation-line soft" d="M614 30 590 132 676 98"/>
+      <use href="#star-shape" class="star-outline" transform="translate(526 48) scale(1.05) rotate(-13 12 12)"/>
+      <use href="#star-shape" class="star-solid" transform="translate(614 30) scale(.66) rotate(9 12 12)"/>
+      <use href="#star-shape" class="star-gold" transform="translate(744 66) scale(.9) rotate(12 12 12)"/>
+      <use href="#star-shape" class="star-outline" transform="translate(786 132) scale(.56) rotate(20 12 12)"/>
+      <use href="#spark-shape" class="spark" transform="translate(590 132) scale(.86)"/>
+      <circle class="dot" cx="676" cy="98" r="2.5"/>
+
+      <path class="constellation-line" d="M1146 18 1232 64 1314 42 1376 118 1332 196 1424 252"/>
+      <path class="constellation-line" d="M1232 64 1264 152 1332 196"/>
+      <use href="#star-shape" class="star-outline" transform="translate(1314 42) scale(1.18) rotate(-10 12 12)"/>
+      <use href="#star-shape" class="star-solid" transform="translate(1376 118) scale(.76) rotate(15 12 12)"/>
+      <use href="#star-shape" class="star-gold" transform="translate(1232 64) scale(.72) rotate(-5 12 12)"/>
+      <use href="#star-shape" class="star-outline" transform="translate(1332 196) scale(.88) rotate(11 12 12)"/>
+      <use href="#spark-shape" class="spark" transform="translate(1424 252) scale(.78)"/>
+      <circle class="dot" cx="1264" cy="152" r="2"/>
+
+      <path class="constellation-line soft" d="M14 874 72 812 150 836 214 782 270 846 232 930 142 958 66 934 72 812"/>
+      <path class="constellation-line soft" d="M270 846 368 798 438 858 402 936 322 920 270 846"/>
+      <use href="#star-shape" class="star-outline" transform="translate(150 836) scale(1.1) rotate(7 12 12)"/>
+      <use href="#star-shape" class="star-gold" transform="translate(270 846) scale(.8) rotate(-14 12 12)"/>
+      <use href="#star-shape" class="star-solid" transform="translate(214 782) scale(.66) rotate(10 12 12)"/>
+      <use href="#star-shape" class="star-outline" transform="translate(402 936) scale(.72) rotate(17 12 12)"/>
+      <use href="#spark-shape" class="spark" transform="translate(72 812) scale(.9)"/>
+      <use href="#spark-shape" class="spark" transform="translate(438 858) scale(.62)"/>
+      <circle class="dot" cx="142" cy="958" r="2.4"/>
+      <circle class="dot" cx="368" cy="798" r="2"/>
+
+      <path class="constellation-line" d="M1014 772 1088 714 1162 746 1228 684 1314 742 1368 704 1446 772"/>
+      <path class="constellation-line" d="M1088 714 1110 634 1172 602 1228 684"/>
+      <path class="constellation-line soft" d="M1162 746 1198 834 1280 874 1368 828 1368 704"/>
+      <use href="#star-shape" class="star-outline" transform="translate(1162 746) scale(1.28) rotate(6 12 12)"/>
+      <use href="#star-shape" class="star-solid" transform="translate(1228 684) scale(.7) rotate(-10 12 12)"/>
+      <use href="#star-shape" class="star-gold" transform="translate(1314 742) scale(.82) rotate(18 12 12)"/>
+      <use href="#star-shape" class="star-outline" transform="translate(1172 602) scale(.7) rotate(-8 12 12)"/>
+      <use href="#star-shape" class="star-gold" transform="translate(1280 874) scale(.62) rotate(12 12 12)"/>
+      <use href="#spark-shape" class="spark" transform="translate(1368 828) scale(.9)"/>
+      <use href="#spark-shape" class="spark" transform="translate(1014 772) scale(.7)"/>
+      <circle class="dot" cx="1110" cy="634" r="2.2"/>
+      <circle class="dot" cx="1198" cy="834" r="2"/>
+
+      <use href="#star-shape" class="star-solid" transform="translate(348 58) scale(.42) rotate(16 12 12)"/>
+      <use href="#star-shape" class="star-gold" transform="translate(922 44) scale(.5) rotate(-8 12 12)"/>
+      <use href="#star-shape" class="star-outline" transform="translate(1010 292) scale(.58) rotate(12 12 12)"/>
+      <use href="#star-shape" class="star-solid" transform="translate(788 908) scale(.45) rotate(-15 12 12)"/>
+      <use href="#star-shape" class="star-outline" transform="translate(934 862) scale(.52) rotate(9 12 12)"/>
+      <use href="#spark-shape" class="spark" transform="translate(402 338) scale(.62)"/>
+      <use href="#spark-shape" class="spark" transform="translate(1042 904) scale(.72)"/>
+      <use href="#spark-shape" class="spark" transform="translate(884 164) scale(.56)"/>
+      <circle class="dot" cx="318" cy="244" r="1.8"/>
+      <circle class="dot" cx="984" cy="120" r="1.7"/>
+      <circle class="dot" cx="520" cy="866" r="1.8"/>
+      <circle class="dot" cx="152" cy="540" r="1.5"/>
+      <circle class="dot" cx="96" cy="66" r="1.6"/>
+      <circle class="dot" cx="1388" cy="438" r="1.8"/>
+    </svg>
+    <div id="letter-motifs" class="letter-motifs"></div>
+  </div>
+  <p id="customization-status" class="visually-hidden" role="status" aria-live="polite"></p>
+  <main id="experience">
+    <section id="yinyan" aria-labelledby="chunfeng">
+      <div class="hero-layout">
+      <div class="intro-copy">
+        <p class="intro-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>一封可以听见的情书<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></p>
+        <h1 id="chunfeng">把心意，<br>弹给你听。</h1>
+        <p class="intro-description">有些话，打字太轻，开口太难。<br>让每一个琴键，替你说一句喜欢。</p>
+        <div id="play">
+          <div class="intro-actions">
+            <button id="fronclick" type="button" aria-label="开启这封钢琴情书"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.8a.7.7 0 0 1 1.06-.6l9.15 5.6a1.4 1.4 0 0 1 0 2.4l-9.15 5.6A.7.7 0 0 1 6 16.2Z" /></svg><span>开启这封情书</span></button>
+            <button id="write-letter" class="write-letter-button" type="button" aria-haspopup="dialog" aria-controls="message-editor">写一封我的<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" /></svg></button>
+          </div>
+          <p class="play-caption"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 11V9a6 6 0 0 1 12 0v2M4 10H2v6h3v-6H4Zm12 0h2v6h-3v-6h1Z"/></svg>戴上耳机，留一点时间给心动。</p>
+        </div>
+        <div class="hero-benefits"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>无需乐理，也能弹奏</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>只属于你们的暗号</span></div>
+      </div>
+      <div class="intro-art">
+        <div class="art-orbit" aria-hidden="true"></div>
+        <div class="dedication-tag"><span class="dedication-heart" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 16S3 12 3 7.5a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1C17 12 10 16 10 16Z"/></svg></span><span><small>THIS ONE IS FOR</small>特别的你</span><svg class="tag-spark" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 3 1.6 5.4L17 10l-5.4 1.6L10 17l-1.6-5.4L3 10l5.4-1.6L10 3Z"/></svg></div>
+        <div class="art-panel">
+          <svg class="panel-stars" viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <path id="panel-star-shape" d="M12 1.6 15.1 8.6 22.8 9.4 17 14.6 18.8 22.2 12 18.3 5.2 22.2 7 14.6 1.2 9.4 8.9 8.6Z"/>
+            </defs>
+            <path class="line" d="M25 84 82 45 138 72 194 34"/>
+            <path class="line" d="M486 42 548 72 584 126"/>
+            <path class="line" d="M454 450 512 418 566 442 618 398"/>
+            <use href="#panel-star-shape" class="star" transform="translate(82 45) scale(.88) rotate(8 12 12)"/>
+            <use href="#panel-star-shape" class="star" transform="translate(138 72) scale(.48) rotate(-11 12 12)"/>
+            <use href="#panel-star-shape" class="star" transform="translate(548 72) scale(1.05) rotate(12 12 12)"/>
+            <use href="#panel-star-shape" class="star" transform="translate(512 418) scale(.68) rotate(-9 12 12)"/>
+            <use href="#panel-star-shape" class="star" transform="translate(618 398) scale(.46) rotate(13 12 12)"/>
+            <circle class="dot" cx="25" cy="84" r="2"/>
+            <circle class="dot" cx="486" cy="42" r="2"/>
+            <circle class="dot" cx="566" cy="442" r="1.8"/>
+          </svg>
+          <div class="art-topline"><span><i aria-hidden="true"></i> PIANO LETTER · VOL. 01</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 12H2V8h2l4-3v10l-4-3Zm7-5a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg></div>
+          <div class="art-letter"><p class="art-dedication">Dear you<span>,</span></p><p id="preview-message" aria-live="polite">把所有温柔的音符，<br>都留给你。</p><span class="art-signature">A little melody, a lot of love.</span></div>
+          <div class="soundwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="piano-object" role="group" aria-label="试听钢琴音符">
+            <div class="piano-object-label"><span>YOUR WORDS. YOUR MELODY.</span><span>轻触琴键试听 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4"/></svg></span></div>
+            <div class="piano-keys-study">
+              <button class="study-key has-black" type="button" data-preview-letter="A" aria-label="试听 A 音符"><span>A</span></button>
+              <button class="study-key has-black" type="button" data-preview-letter="S" aria-label="试听 S 音符"><span>S</span></button>
+              <button class="study-key" type="button" data-preview-letter="D" aria-label="试听 D 音符"><span>D</span></button>
+              <button class="study-key has-black" type="button" data-preview-letter="F" aria-label="试听 F 音符"><span>F</span></button>
+              <button class="study-key has-black" type="button" data-preview-letter="G" aria-label="试听 G 音符"><span>G</span></button>
+              <button class="study-key has-black" type="button" data-preview-letter="H" aria-label="试听 H 音符"><span>H</span></button>
+              <button class="study-key" type="button" data-preview-letter="J" aria-label="试听 J 音符"><span>J</span></button>
+              <button class="study-key has-black" type="button" data-preview-letter="K" aria-label="试听 K 音符"><span>K</span></button>
+              <button class="study-key has-black" type="button" data-preview-letter="L" aria-label="试听 L 音符"><span>L</span></button>
+              <button class="study-key" type="button" data-preview-letter="P" aria-label="试听 P 音符"><span>P</span></button>
+            </div>
+          </div>
+          <div class="art-footnote"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8V5a3 3 0 0 1 6 0v3M4 8h8v6H4V8Z"/></svg>藏着一句，只对你说的话</span><span>26 KEYS · ∞ LOVE</span></div>
+        </div>
+        <div class="art-caption"><span class="caption-line" aria-hidden="true"></span>以琴键代笔，以旋律寄信。</div>
+      </div>
+      </div>
+      <section class="how-it-works" aria-labelledby="steps-title">
+        <div class="steps-heading"><p class="section-kicker">A LETTER IN THREE STEPS</p><h2 id="steps-title">一份心意，三步送达。</h2></div>
+        <ol class="intro-steps">
+          <li><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></span><div><h3>选一段专属旋律<span>01</span></h3><p>用一首歌，记住心动的瞬间。</p></div></li>
+          <li><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l5-1 11-11a3.5 3.5 0 0 0-5-5L4 14l-1 7 7-2"/></svg></span><div><h3>把喜欢写进字母<span>02</span></h3><p>一句情话，一个只属于你们的暗号。</p></div></li>
+          <li><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7 18-4-8-8-4 19-6ZM10 13 21 3"/></svg></span><div><h3>送给那个特别的人<span>03</span></h3><p>让 TA 亲手弹开，这封有声音的信。</p></div></li>
+        </ol>
+      </section>
+      <footer class="intro-footer"><p>MADE FOR SOMEONE SPECIAL<span aria-hidden="true">♡</span></p><span>字母是琴键，心意是旋律。</span></footer>
+    </section>
+    <p id="boxup">写给你的钢琴情书</p>
+    <section id="box" aria-label="字母与情话">
+      <div id="boxl">FOR YOU</div>
+      <div id="boxr">听到了吗？触动琴键的那一声，是我初见你时的心声。</div>
+    </section>
+    <section id="box1" aria-label="最后的告白" hidden>
+      <div class="ending-letter">
+        <svg class="ending-heart" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26S4 18 4 11.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 12 3.5C28 18 16 26 16 26Z"/></svg>
+        <div id="ending-message"></div>
+        <span class="ending-flourish" aria-hidden="true"></span>
+      </div>
+    </section>
+    <nav id="piano-keys" aria-label="选择字母弹奏" hidden></nav>
+    <p id="piano-hint" hidden>
+      <span class="hint-copy"></span>
+      <span id="heart-progress" class="heart-progress" role="img" aria-label="等待第一声心动">
+        <svg id="heart-progress-icon" viewBox="0 0 100 100" aria-hidden="true">
+          <path class="heart-progress-fill" d="M50 29C35 10 12 17 12 36c0 24 32 45 38 50 6-5 38-26 38-50 0-19-23-26-38-7Z"/>
+          <path class="heart-progress-outline" d="M50 29C35 10 12 17 12 36c0 24 32 45 38 50 6-5 38-26 38-50 0-19-23-26-38-7Z"/>
+          <path class="heart-progress-crack" pathLength="1" d="m50 29 3 8-7 9 8 9-7 12 3 19"/>
+        </svg>
+      </span>
+    </p>
+    <div id="heart-transition" class="heart-transition" aria-hidden="true" hidden>
+      <div class="heart-reveal-art">
+        <span class="heart-reveal-ring"></span>
+        <svg class="heart-reveal" viewBox="0 0 100 100">
+          <defs>
+            <path id="reveal-heart-shape" d="M50 29C35 10 12 17 12 36c0 24 32 45 38 50 6-5 38-26 38-50 0-19-23-26-38-7Z"/>
+            <clipPath id="heart-shard-1"><path d="M0 0h50v29l3 8-7 9-24 2L0 40Z"/></clipPath>
+            <clipPath id="heart-shard-2"><path d="m0 40 22 8 24-2 8 9-7 12-27 3H0Z"/></clipPath>
+            <clipPath id="heart-shard-3"><path d="M0 70h20l27-3 3 19v14H0Z"/></clipPath>
+            <clipPath id="heart-shard-4"><path d="M50 0h50v45l-30-1-24 2 7-9-3-8Z"/></clipPath>
+            <clipPath id="heart-shard-5"><path d="m100 45-30-1-24 2 8 9-7 12 29 1 24 6Z"/></clipPath>
+            <clipPath id="heart-shard-6"><path d="m100 74-24-6-29-1 3 19v14h50Z"/></clipPath>
+          </defs>
+          <g class="heart-shard" style="--shard-x:-22px;--shard-y:-17px;--shard-turn:-17deg"><use href="#reveal-heart-shape" clip-path="url(#heart-shard-1)"/></g>
+          <g class="heart-shard" style="--shard-x:-28px;--shard-y:3px;--shard-turn:-24deg"><use href="#reveal-heart-shape" clip-path="url(#heart-shard-2)"/></g>
+          <g class="heart-shard" style="--shard-x:-12px;--shard-y:27px;--shard-turn:-14deg"><use href="#reveal-heart-shape" clip-path="url(#heart-shard-3)"/></g>
+          <g class="heart-shard" style="--shard-x:22px;--shard-y:-15px;--shard-turn:19deg"><use href="#reveal-heart-shape" clip-path="url(#heart-shard-4)"/></g>
+          <g class="heart-shard" style="--shard-x:29px;--shard-y:5px;--shard-turn:22deg"><use href="#reveal-heart-shape" clip-path="url(#heart-shard-5)"/></g>
+          <g class="heart-shard" style="--shard-x:13px;--shard-y:26px;--shard-turn:16deg"><use href="#reveal-heart-shape" clip-path="url(#heart-shard-6)"/></g>
+          <path class="heart-reveal-crack" pathLength="1" d="m50 29 3 8-7 9 8 9-7 12 3 19M46 46l-24 2m24-2 24-2M47 67l-27 3m27-3 29 1"/>
+        </svg>
+        <i class="heart-dust" style="--dust-x:-88px;--dust-y:-67px"></i>
+        <i class="heart-dust" style="--dust-x:82px;--dust-y:-73px"></i>
+        <i class="heart-dust" style="--dust-x:-105px;--dust-y:23px"></i>
+        <i class="heart-dust" style="--dust-x:96px;--dust-y:34px"></i>
+        <i class="heart-dust" style="--dust-x:-36px;--dust-y:97px"></i>
+        <i class="heart-dust" style="--dust-x:43px;--dust-y:107px"></i>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="message-editor" aria-labelledby="editor-title" aria-describedby="editor-description">
+    <form id="message-form" method="dialog">
+      <div class="editor-header">
+        <span class="editor-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4V5Zm0 1 8 7 8-7M4 19l6-6m10 6-6-6"/></svg></span>
+        <div>
+          <p class="editor-eyebrow">为特别的人，写一封信</p>
+          <h2 id="editor-title">写一封钢琴情书</h2>
+        </div>
+        <button id="message-close" class="icon-button" type="button" aria-label="关闭，放弃未保存的修改">×</button>
+      </div>
+      <div class="editor-content">
+        <p id="editor-description">选一段音乐，写下暗号与情话，让每次弹奏都有回应。</p>
+        <p class="editor-note">设置保存在当前浏览器。想把这封情书送出去，可以下载专属页面。</p>
+        <details class="editor-section" open>
+          <summary>01 <span>设置弹奏暗号</span></summary>
+          <div class="field-grid">
+            <label class="wide-field" for="template-secret">弹奏暗号 <span class="optional">（仅 A–Z 字母，留空关闭）</span>
+              <input id="template-secret" name="secret" maxlength="40" pattern="[A-Za-z]*" placeholder="例如：ILOVEYOU" autocapitalize="characters" spellcheck="false" aria-describedby="secret-help">
+            </label>
+            <p id="secret-help" class="editor-note wide-field">暗号只用英文字母，不区分大小写；按顺序弹奏完整串字母后，开启隐藏告白。</p>
+            <fieldset class="song-settings wide-field">
+              <legend>为暗号选一段旋律</legend>
+              <label for="song-source">弹奏的音乐</label>
+              <select id="song-source" name="song-source">
+                <option value="notes">钢琴旋律</option>
+                <option value="upload">上传我的歌曲</option>
+              </select>
+              <p id="notes-help" class="editor-note">每按对一个字母，就弹奏旋律中的下一个音。旋律共 16 个音，按暗号长度截取或循环。</p>
+              <div id="song-file-fields" hidden>
+                <label for="song-file">上传喜欢的歌曲</label>
+                <input id="song-file" name="song-file" type="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.aac,.ogg,.webm" aria-describedby="song-file-name">
+                <p id="song-file-name" class="editor-note">还没有选择歌曲</p>
+              </div>
+              <div id="song-timing" hidden>
+                <p class="editor-note">将起点选在喜欢的乐句，按歌曲节奏设置 BPM。按对暗号字母播放下一段，弹完片段后开启隐藏告白，歌曲会继续播放至结束。</p>
+                <div class="song-timing-grid">
+                  <label for="song-start">片段起点（秒）
+                    <input id="song-start" name="song-start" type="number" min="0" step="0.1" value="0">
+                  </label>
+                  <label for="song-bpm">歌曲节奏（BPM）
+                    <input id="song-bpm" name="song-bpm" type="number" min="40" max="240" step="1" value="90">
+                  </label>
+                  <label for="song-beats">每个字母播放几拍
+                    <select id="song-beats" name="song-beats">
+                      <option value="1" selected>1 拍</option>
+                      <option value="2">2 拍</option>
+                      <option value="4">4 拍</option>
+                    </select>
+                  </label>
+                </div>
+                <p id="song-duration" class="editor-note">设置节奏后，可试听暗号对应的歌曲片段。</p>
+                <div class="song-preview-actions">
+                  <button id="song-preview" class="secondary-button" type="button">试听片段</button>
+                  <button id="song-preview-stop" class="secondary-button" type="button">停止试听</button>
+                </div>
+              </div>
+              <p id="song-feedback" role="status" aria-live="polite"></p>
+            </fieldset>
+            <label class="wide-field" for="template-ending">最后想说的话 <span class="optional">（最多 4000 字）</span>
+              <textarea id="template-ending" name="ending" maxlength="4000" rows="6"></textarea>
+            </label>
+          </div>
+        </details>
+        <details class="editor-section">
+          <summary>02 <span>这封情书，写给谁</span></summary>
+          <div class="field-grid">
+            <label class="wide-field" for="template-title">页面标题
+              <input id="template-title" name="title" maxlength="60" required placeholder="给这封情书起一个名字">
+            </label>
+            <label for="template-sender">你的称呼 <span class="optional">（选填）</span>
+              <input id="template-sender" name="sender" maxlength="40" placeholder="留下你的名字">
+            </label>
+            <label for="template-recipient">对方的称呼
+              <input id="template-recipient" name="recipient" maxlength="40" required placeholder="你想写给的人">
+            </label>
+            <label class="wide-field" for="template-cover">封面字母或称呼
+              <input id="template-cover" name="cover" maxlength="12" required placeholder="例如：FOR YOU">
+            </label>
+            <label class="wide-field" for="template-intro">开场的话 <span class="optional">（最多 200 字，可换行）</span>
+              <textarea id="template-intro" name="intro" maxlength="200" rows="3" required></textarea>
+            </label>
+            <label class="wide-field" for="template-opening">进入后的引导 <span class="optional">（最多 2000 字）</span>
+              <textarea id="template-opening" name="opening" maxlength="2000" rows="5" required></textarea>
+            </label>
+          </div>
+        </details>
+        <details class="editor-section">
+          <summary>03 <span>每个字母，藏一句喜欢</span></summary>
+          <div class="letter-editor">
+            <label for="message-letter">选择字母</label>
+            <select id="message-letter" name="letter" aria-label="选择要修改的字母"></select>
+          </div>
+          <label class="message-label" for="message-text">弹奏这个字母时，显示的话</label>
+          <textarea id="message-text" name="message" maxlength="2000" rows="8" required aria-describedby="message-count"></textarea>
+          <div class="message-tools">
+            <button id="message-reset" class="text-button" type="button">恢复此字母默认</button>
+            <span id="message-count">0 / 2000</span>
+          </div>
+        </details>
+        <p id="message-feedback" role="status" aria-live="polite"></p>
+        <div class="share-options">
+          <p id="share-help">下载的 HTML 包含文字和音乐，双击即可离线打开。使用钢琴旋律时，也可复制专属链接。</p>
+          <div class="share-actions">
+            <button id="share-template" class="secondary-button" type="button">保存并复制专属链接</button>
+            <button id="download-template" class="secondary-button" type="button">下载专属页面</button>
+          </div>
+        </div>
+      </div>
+      <div class="editor-footer">
+        <button id="reset-template" class="text-button" type="button">恢复默认设置</button>
+        <div class="editor-actions">
+          <button id="message-cancel" class="secondary-button" type="button">取消</button>
+          <button id="message-save" class="primary-button" type="submit">保存暗号和设置</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+  <script src="template-export.js"></script>
+  <script src="song-storage.js"></script>
+  <script src="song-player.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
