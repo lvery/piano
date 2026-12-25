@@ -148,7 +148,13 @@
             "heart",
             "star",
             "flower",
-            "music"
+            "music",
+            "starburst",
+            "double",
+            "compass",
+            "crown",
+            "cross",
+            "comet"
           ]
         },
         "backgroundPreset": {
