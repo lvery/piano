@@ -14,3 +14,15 @@
 .bg-blush{background:radial-gradient(circle at 30% 20%,#fff8,transparent 35%),linear-gradient(140deg,#f0c8d5,#9e7b9f)}
 .bg-paper{background:repeating-linear-gradient(#f4e8d7 0 29px,#d7c7b4 30px 31px);color:#493a35;text-shadow:none}
 @media(prefers-reduced-motion:reduce){.canvas-block[data-animation]{animation:none!important}}
+
+.runtime-piano{margin-top:18px;padding:18px;border:1px solid #d9a8bd55;border-radius:14px;background:#ffffff09;text-align:center}
+.runtime-piano p{margin:0 0 12px;color:#e9c8d7;font-size:13px}
+.runtime-keys{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.runtime-keys button{min-width:38px;height:66px;border:1px solid #d8cbd3;border-radius:0 0 7px 7px;background:linear-gradient(#fff,#eee7ec);color:#352638;box-shadow:0 4px 0 #b6a5b0;cursor:pointer}
+.runtime-keys button.is-pressed,.runtime-keys button:active{transform:translateY(3px);box-shadow:0 1px 0 #b6a5b0;background:#e8c3d3}
+.runtime-piano small{display:block;margin-top:13px;color:#bcaebb;font-size:10px;line-height:1.6}
+.preview-content [data-preview-hidden]{display:none}
+.event-replay{animation:studio-fade .65s ease both}
+.event-burst{animation:studio-event-burst .8s ease both}
+@keyframes studio-event-burst{0%{transform:scale(1);filter:drop-shadow(0 0 0 transparent)}45%{transform:scale(1.07);filter:drop-shadow(0 0 18px currentColor)}100%{transform:scale(1);filter:drop-shadow(0 0 0 transparent)}}
+@media(prefers-reduced-motion:reduce){.event-replay,.event-burst{animation:none!important}}
