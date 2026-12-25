@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://piano.example/schemas/experience-v1.schema.json",
+  "title": "Piano Letter Experience",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "theme",
+    "components",
+    "events"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "theme": {
+      "enum": [
+        "starlight",
+        "paper",
+        "minimal"
+      ]
+    },
+    "components": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "kind": {
+            "enum": [
+              "image",
+              "audio",
+              "video",
+              "font"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "name",
+        "content",
+        "color",
+        "accent",
+        "align",
+        "size"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "type": {
+          "enum": [
+            "heading",
+            "text",
+            "image",
+            "piano",
+            "button",
+            "divider"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "image": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "align": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 64
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "trigger",
+        "action",
+        "target"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "trigger": {
+          "enum": [
+            "scene.enter",
+            "piano.key",
+            "piano.sequence.complete",
+            "button.click",
+            "timer.elapsed"
+          ]
+        },
+        "action": {
+          "enum": [
+            "text.show",
+            "audio.play",
+            "scene.reveal",
+            "effect.play"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    }
+  }
+}
