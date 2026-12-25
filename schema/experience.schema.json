@@ -105,7 +105,9 @@
             "image",
             "piano",
             "button",
-            "divider"
+            "divider",
+            "svg",
+            "background"
           ]
         },
         "name": {
@@ -140,6 +142,32 @@
           "type": "integer",
           "minimum": 12,
           "maximum": 64
+        },
+        "svgPreset": {
+          "enum": [
+            "heart",
+            "star",
+            "flower",
+            "music"
+          ]
+        },
+        "backgroundPreset": {
+          "enum": [
+            "aurora",
+            "stars",
+            "sunset",
+            "blush",
+            "paper"
+          ]
+        },
+        "animation": {
+          "enum": [
+            "none",
+            "fade",
+            "float",
+            "pulse",
+            "sparkle"
+          ]
         }
       }
     },
