@@ -14,9 +14,9 @@ function safeColor(v,f){return /^#[0-9a-f]{6}$/i.test(v||"")?v:f}
 function safeImage(v){try{const u=new URL(v);return u.protocol==="https:"?u.href:""}catch{return ""}}
 function validate(v){
  if(!v||v.schemaVersion!==1||!Array.isArray(v.components)||!Array.isArray(v.events))throw Error("作品格式不受支持。");
- const types=["heading","text","image","piano","button","divider"];
+ const types=["heading","text","image","piano","button","divider","svg","background"];
  return {schemaVersion:1,id:String(v.id||makeId()).slice(0,80),title:String(v.title||"未命名作品").slice(0,100),theme:["starlight","paper","minimal"].includes(v.theme)?v.theme:"starlight",
- components:v.components.slice(0,100).filter(x=>x&&types.includes(x.type)).map(x=>({id:String(x.id||makeId()).slice(0,80),type:x.type,name:String(x.name||x.type).slice(0,60),content:String(x.content||"").slice(0,3000),image:safeImage(x.image),color:safeColor(x.color,"#f8edf4"),accent:safeColor(x.accent,"#d9a8bd"),align:["left","center","right"].includes(x.align)?x.align:"left",size:Math.min(64,Math.max(12,Number(x.size)||20))})),
+ components:v.components.slice(0,100).filter(x=>x&&types.includes(x.type)).map(x=>({id:String(x.id||makeId()).slice(0,80),type:x.type,name:String(x.name||x.type).slice(0,60),content:String(x.content||"").slice(0,3000),image:safeImage(x.image),svgPreset:["heart","star","flower","music"].includes(x.svgPreset)?x.svgPreset:"heart",backgroundPreset:["aurora","stars","sunset","blush","paper"].includes(x.backgroundPreset)?x.backgroundPreset:"aurora",animation:["none","fade","float","pulse","sparkle"].includes(x.animation)?x.animation:"none",color:safeColor(x.color,"#f8edf4"),accent:safeColor(x.accent,"#d9a8bd"),align:["left","center","right"].includes(x.align)?x.align:"left",size:Math.min(64,Math.max(12,Number(x.size)||20))})),
  events:v.events.slice(0,100).map(x=>({id:String(x.id||makeId()).slice(0,80),trigger:String(x.trigger||"scene.enter"),action:String(x.action||"text.show"),target:String(x.target||"").slice(0,120)}))};
 }
 function load(){try{const raw=localStorage.getItem(KEY);if(raw)return validate(JSON.parse(raw))}catch(e){console.warn("草稿读取失败",e)}return defaults()}
@@ -35,26 +35,28 @@ function block(item,preview){
  if(item.type==="piano")inner='<div class="piano-placeholder"><b>♫ 钢琴体验</b><span>'+body+'</span><br><small>桌面端使用实体键盘 · 移动端使用触屏琴键</small></div>';
  if(item.type==="button")inner='<span class="preview-cta" style="border-color:'+item.accent+'">'+body+"</span>";
  if(item.type==="divider")inner="<hr>";
+ if(item.type==="svg"){const shapes={heart:'<path d="M50 86 14 51C-5 31 12 4 34 17l16 15 16-15c22-13 39 14 20 34Z"/>',star:'<path d="m50 5 12 29 31 2-24 20 8 30-27-17-27 17 8-30L7 36l31-2Z"/>',flower:'<path d="M50 50C20 45 25 10 50 22 75 10 80 45 50 50 80 55 75 90 50 78 25 90 20 55 50 50Z"/><circle cx="50" cy="50" r="8"/>',music:'<path d="M62 14v53a16 16 0 1 1-8-14V26l32-8v39a16 16 0 1 1-8-14V10Z"/>'};inner='<svg viewBox="0 0 100 100" width="90" height="90" aria-hidden="true" fill="'+item.accent+'" stroke="'+item.accent+'" stroke-width="2">'+shapes[item.svgPreset]+'</svg>'}
+ if(item.type==="background")inner='<div class="background-swatch bg-'+item.backgroundPreset+'"><span>'+esc(item.name)+'</span></div>';
  if(preview)return '<div style="'+style+'">'+inner+"</div>";
- return '<div class="canvas-block '+(item.id===selectedId?"selected":"")+'" data-id="'+esc(item.id)+'" style="'+style+'" tabindex="0" role="button" aria-label="选择组件：'+esc(item.name)+'">'+inner+"</div>";
+ return '<div class="canvas-block '+(item.id===selectedId?"selected":"")+'" data-id="'+esc(item.id)+'" style="'+style+'" data-animation="'+item.animation+'" tabindex="0" role="button" aria-label="选择组件：'+esc(item.name)+'">'+inner+"</div>";
 }
 function render(){ $("#theme-select").value=project.theme;$("#canvas").className="canvas theme-"+project.theme;$("#canvas-inner").innerHTML=project.components.map(x=>block(x,false)).join("");renderInspector();renderEvents()}
 function renderInspector(){
  const x=selected();$("#selection-hint").textContent=x?"正在编辑："+x.name:"选择画布中的组件以编辑。";$("#inspector-form").hidden=!x;if(!x)return;
- $("#prop-name").value=x.name;$("#prop-content").value=x.content;$("#prop-image").value=x.image||"";$("#prop-color").value=x.color;$("#prop-accent").value=x.accent;$("#prop-align").value=x.align;$("#prop-size").value=x.size;$("#size-output").value=x.size+"px";$("#image-field").hidden=x.type!=="image";$("#prop-content").parentElement.hidden=x.type==="divider";
+ $("#prop-name").value=x.name;$("#prop-content").value=x.content;$("#prop-image").value=x.image||"";$("#prop-color").value=x.color;$("#prop-accent").value=x.accent;$("#prop-align").value=x.align;$("#prop-size").value=x.size;$("#size-output").value=x.size+"px";$("#image-field").hidden=x.type!=="image";$("#svg-field").hidden=x.type!=="svg";$("#background-field").hidden=x.type!=="background";$("#prop-svg").value=x.svgPreset;$("#prop-background").value=x.backgroundPreset;$("#prop-animation").value=x.animation;$("#prop-content").parentElement.hidden=x.type==="divider";
 }
 function opt(v,label,current){return '<option value="'+v+'" '+(v===current?"selected":"")+'>'+label+"</option>"}
 function renderEvents(){
  $("#events").innerHTML=project.events.map(x=>'<div class="event-row" data-event-id="'+esc(x.id)+'"><select class="event-trigger" aria-label="触发条件">'+opt("scene.enter","进入场景",x.trigger)+opt("piano.key","弹奏琴键",x.trigger)+opt("piano.sequence.complete","完成指定旋律",x.trigger)+opt("button.click","点击按钮",x.trigger)+opt("timer.elapsed","等待时间结束",x.trigger)+'</select><select class="event-action" aria-label="执行动作">'+opt("text.show","显示文字",x.action)+opt("audio.play","播放音乐",x.action)+opt("scene.reveal","揭晓下一场景",x.action)+opt("effect.play","播放动画效果",x.action)'</select><input class="event-target" aria-label="目标组件或内容" placeholder="目标组件/内容" value="'+esc(x.target)+'"><button type="button" class="remove-event" aria-label="删除事件">删除</button></div>').join("")||'<p class="helper">还没有事件。添加事件来规划互动流程。</p>';
 }
 function add(type){
- const names={heading:"新标题",text:"新文字",image:"新图片",piano:"钢琴体验",button:"互动按钮",divider:"分隔线"};
- const x={id:makeId(),type,name:names[type],content:type==="piano"?"亲手弹奏，解锁下一段心意。":names[type],image:"",color:"#f8edf4",accent:"#d9a8bd",align:"center",size:type==="heading"?30:18};
+ const names={heading:"新标题",text:"新文字",image:"新图片",piano:"钢琴体验",button:"互动按钮",divider:"分隔线",svg:"SVG 装饰",background:"背景效果"};
+ const x={id:makeId(),type,name:names[type],content:type==="piano"?"亲手弹奏，解锁下一段心意。":names[type],image:"",svgPreset:"heart",backgroundPreset:"aurora",animation:"none",color:"#f8edf4",accent:"#d9a8bd",align:"center",size:type==="heading"?30:18};
  project.components.push(x);selectedId=x.id;render();save();
 }
 function update(field,value){
  const x=selected();if(!x)return;
- if(field==="image")x.image=safeImage(value);
+ if(field==="image")x.image=safeImage(value);else if(field==="svgPreset")x.svgPreset=value;else if(field==="backgroundPreset")x.backgroundPreset=value;else if(field==="animation")x.animation=value;
  else if(field==="color"||field==="accent")x[field]=safeColor(value,x[field]);
  else if(field==="size")x.size=Math.min(64,Math.max(12,Number(value)||20));
  else if(field==="align"){if(["left","center","right"].includes(value))x.align=value}
@@ -70,7 +72,7 @@ document.addEventListener("click",e=>{
  const item=e.target.closest(".canvas-block");if(item){selectedId=item.dataset.id;render()}
  const remove=e.target.closest(".remove-event");if(remove){const row=remove.closest("[data-event-id]");project.events=project.events.filter(x=>x.id!==row.dataset.eventId);renderEvents();saveQuiet()}
 });
-$("#inspector-form").addEventListener("input",e=>{const fields={"prop-name":"name","prop-content":"content","prop-image":"image","prop-color":"color","prop-accent":"accent","prop-align":"align","prop-size":"size"};const f=fields[e.target.id];if(f)update(f,e.target.value)});
+$("#inspector-form").addEventListener("input",e=>{const fields={"prop-name":"name","prop-content":"content","prop-image":"image","prop-color":"color","prop-accent":"accent","prop-align":"align","prop-size":"size","prop-svg":"svgPreset","prop-background":"backgroundPreset","prop-animation":"animation"};const f=fields[e.target.id];if(f)update(f,e.target.value)});
 $("#events").addEventListener("change",e=>{const row=e.target.closest("[data-event-id]");if(!row)return;const x=project.events.find(v=>v.id===row.dataset.eventId);if(x&&e.target.classList.contains("event-trigger"))x.trigger=e.target.value;if(x&&e.target.classList.contains("event-action"))x.action=e.target.value;if(x&&e.target.classList.contains("event-target"))x.target=e.target.value.slice(0,120);saveQuiet()});
 $("#events").addEventListener("click",e=>{const b=e.target.closest(".remove-event");if(!b)return;const row=b.closest("[data-event-id]");project.events=project.events.filter(x=>x.id!==row.dataset.eventId);renderEvents();saveQuiet()});
 $("#theme-select").addEventListener("change",e=>{project.theme=e.target.value;render();save()});
