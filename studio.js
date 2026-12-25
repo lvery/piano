@@ -37,7 +37,7 @@ function block(item,preview){
  if(item.type==="divider")inner="<hr>";
  if(item.type==="svg"){const shapes={heart:'<path d="M50 86 14 51C-5 31 12 4 34 17l16 15 16-15c22-13 39 14 20 34Z"/>',star:'<path d="m50 5 12 29 31 2-24 20 8 30-27-17-27 17 8-30L7 36l31-2Z"/>',flower:'<path d="M50 50C20 45 25 10 50 22 75 10 80 45 50 50 80 55 75 90 50 78 25 90 20 55 50 50Z"/><circle cx="50" cy="50" r="8"/>',music:'<path d="M62 14v53a16 16 0 1 1-8-14V26l32-8v39a16 16 0 1 1-8-14V10Z"/>'};inner='<svg viewBox="0 0 100 100" width="90" height="90" aria-hidden="true" fill="'+item.accent+'" stroke="'+item.accent+'" stroke-width="2">'+shapes[item.svgPreset]+'</svg>'}
  if(item.type==="background")inner='<div class="background-swatch bg-'+item.backgroundPreset+'"><span>'+esc(item.name)+'</span></div>';
- if(preview)return '<div style="'+style+'">'+inner+"</div>";
+ if(preview)return '<div style="'+style+'" data-animation="'+item.animation+'">'+inner+"</div>";
  return '<div class="canvas-block '+(item.id===selectedId?"selected":"")+'" data-id="'+esc(item.id)+'" style="'+style+'" data-animation="'+item.animation+'" tabindex="0" role="button" aria-label="选择组件：'+esc(item.name)+'">'+inner+"</div>";
 }
 function render(){ $("#theme-select").value=project.theme;$("#canvas").className="canvas theme-"+project.theme;$("#canvas-inner").innerHTML=project.components.map(x=>block(x,false)).join("");renderInspector();renderEvents()}
@@ -81,7 +81,19 @@ $("#delete-component").addEventListener("click",()=>{project.components=project.
 $("#add-event").addEventListener("click",()=>{project.events.push({id:makeId(),trigger:"scene.enter",action:"text.show",target:""});renderEvents();saveQuiet()});
 $("#export-button").addEventListener("click",exportJSON);$("#import-button").addEventListener("click",()=>$("#import-file").click());
 $("#import-file").addEventListener("change",e=>{const f=e.target.files?.[0];if(f)importJSON(f);e.target.value=""});
-$("#preview-button").addEventListener("click",()=>{$("#preview-content").innerHTML=project.components.map(x=>block(x,true)).join("");$("#preview-dialog").showModal()});
+const previewKeys="ASDFGHJKLQWERTYUIOPZXCVBNM";
+let previewSequence="";
+let previewAudioContext=null;
+function previewTarget(target){return project.components.find(x=>x.id===target||x.name===target||x.name.toLowerCase()===target.toLowerCase())}
+function previewTone(letter){try{const AudioContext=window.AudioContext||window.webkitAudioContext;if(!AudioContext)return;previewAudioContext ||= new AudioContext();if(previewAudioContext.state==="suspended")previewAudioContext.resume();const osc=previewAudioContext.createOscillator(),gain=previewAudioContext.createGain();const index=previewKeys.indexOf(letter);osc.frequency.value=220*Math.pow(2,Math.max(0,index)/12);gain.gain.setValueAtTime(.0001,previewAudioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.12,previewAudioContext.currentTime+.015);gain.gain.exponentialRampToValueAtTime(.0001,previewAudioContext.currentTime+.45);osc.connect(gain);gain.connect(previewAudioContext.destination);osc.start();osc.stop(previewAudioContext.currentTime+.46)}catch(e){console.warn("预览音频不可用",e)}}
+function runPreviewAction(event){const target=previewTarget(event.target);if(event.action==="text.show"&&target){const el=$("#preview-content").querySelector('[data-preview-id="'+target.id+'"]');if(el){el.hidden=false;el.classList.remove("event-replay");void el.offsetWidth;el.classList.add("event-replay")}}
+if(event.action==="scene.reveal"){if(target){const el=$("#preview-content").querySelector('[data-preview-id="'+target.id+'"]');if(el)el.hidden=false}else $("#preview-content").querySelectorAll("[data-preview-hidden]").forEach(el=>el.hidden=false)}
+if(event.action==="effect.play"&&target){const el=$("#preview-content").querySelector('[data-preview-id="'+target.id+'"]');if(el){el.classList.remove("event-burst");void el.offsetWidth;el.classList.add("event-burst")}}
+if(event.action==="audio.play")previewTone("A")}
+function dispatchPreviewKey(letter){if(!/^[A-Z]$/.test(letter))return;$("#preview-content").querySelectorAll("[data-piano-key]").forEach(k=>k.classList.toggle("is-pressed",k.dataset.pianoKey===letter));project.events.filter(x=>x.trigger==="piano.key").forEach(runPreviewAction);previewTone(letter);previewSequence=(previewSequence+letter).slice(-40);project.events.filter(x=>x.trigger==="piano.sequence.complete"&&x.target&&previewSequence.endsWith(x.target.toUpperCase())).forEach(runPreviewAction)}
+$("#preview-button").addEventListener("click",()=>{$("#preview-content").innerHTML=project.components.map(x=>'<div data-preview-id="'+esc(x.id)+'" '+(x.type==="text"?'data-preview-hidden':'')+'>'+block(x,true)+'</div>').join("")+'<section class="runtime-piano"><p>弹奏区 · 点击琴键，或使用电脑实体键盘</p><div class="runtime-keys">'+[..."ASDFGHJKL"].map(k=>'<button type="button" data-piano-key="'+k+'">'+k+'</button>').join("")+'</div><small>完成旋律事件时，按事件目标中填写的字母序列（例如 ILOVEYOU）。</small></section>';$("#preview-content").querySelectorAll("[data-preview-hidden]").forEach(el=>el.hidden=true);$("#preview-content").querySelectorAll(".preview-cta").forEach(el=>el.addEventListener("click",()=>project.events.filter(x=>x.trigger==="button.click").forEach(runPreviewAction)));$("#preview-content").querySelectorAll("[data-piano-key]").forEach(el=>el.addEventListener("click",()=>dispatchPreviewKey(el.dataset.pianoKey)));project.events.filter(x=>x.trigger==="scene.enter").forEach(runPreviewAction);previewSequence="";$("#preview-dialog").showModal()});
+document.addEventListener("keydown",e=>{if(!$("#preview-dialog").open||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toUpperCase();if(previewKeys.includes(k)){e.preventDefault();dispatchPreviewKey(k)}});
+
 $("#close-preview").addEventListener("click",()=>$("#preview-dialog").close());
 render();
 })();
