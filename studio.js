@@ -45,7 +45,7 @@ function renderInspector(){
 }
 function opt(v,label,current){return '<option value="'+v+'" '+(v===current?"selected":"")+'>'+label+"</option>"}
 function renderEvents(){
- $("#events").innerHTML=project.events.map(x=>'<div class="event-row" data-event-id="'+esc(x.id)+'"><select class="event-trigger" aria-label="触发条件">'+opt("scene.enter","进入场景",x.trigger)+opt("piano.key","弹奏琴键",x.trigger)+opt("piano.sequence.complete","完成指定旋律",x.trigger)+opt("button.click","点击按钮",x.trigger)+opt("timer.elapsed","等待时间结束",x.trigger)+'</select><select class="event-action" aria-label="执行动作">'+opt("text.show","显示文字",x.action)+opt("audio.play","播放音乐",x.action)+opt("scene.reveal","揭晓下一场景",x.action)+opt("effect.play","播放动画效果",x.action)+'</select><button type="button" class="remove-event" aria-label="删除事件">删除</button></div>').join("")||'<p class="helper">还没有事件。添加事件来规划互动流程。</p>';
+ $("#events").innerHTML=project.events.map(x=>'<div class="event-row" data-event-id="'+esc(x.id)+'"><select class="event-trigger" aria-label="触发条件">'+opt("scene.enter","进入场景",x.trigger)+opt("piano.key","弹奏琴键",x.trigger)+opt("piano.sequence.complete","完成指定旋律",x.trigger)+opt("button.click","点击按钮",x.trigger)+opt("timer.elapsed","等待时间结束",x.trigger)+'</select><select class="event-action" aria-label="执行动作">'+opt("text.show","显示文字",x.action)+opt("audio.play","播放音乐",x.action)+opt("scene.reveal","揭晓下一场景",x.action)+opt("effect.play","播放动画效果",x.action)'</select><input class="event-target" aria-label="目标组件或内容" placeholder="目标组件/内容" value="'+esc(x.target)+'"><button type="button" class="remove-event" aria-label="删除事件">删除</button></div>').join("")||'<p class="helper">还没有事件。添加事件来规划互动流程。</p>';
 }
 function add(type){
  const names={heading:"新标题",text:"新文字",image:"新图片",piano:"钢琴体验",button:"互动按钮",divider:"分隔线"};
@@ -71,7 +71,7 @@ document.addEventListener("click",e=>{
  const remove=e.target.closest(".remove-event");if(remove){const row=remove.closest("[data-event-id]");project.events=project.events.filter(x=>x.id!==row.dataset.eventId);renderEvents();saveQuiet()}
 });
 $("#inspector-form").addEventListener("input",e=>{const fields={"prop-name":"name","prop-content":"content","prop-image":"image","prop-color":"color","prop-accent":"accent","prop-align":"align","prop-size":"size"};const f=fields[e.target.id];if(f)update(f,e.target.value)});
-$("#events").addEventListener("change",e=>{const row=e.target.closest("[data-event-id]");if(!row)return;const x=project.events.find(v=>v.id===row.dataset.eventId);if(x&&e.target.classList.contains("event-trigger"))x.trigger=e.target.value;if(x&&e.target.classList.contains("event-action"))x.action=e.target.value;saveQuiet()});
+$("#events").addEventListener("change",e=>{const row=e.target.closest("[data-event-id]");if(!row)return;const x=project.events.find(v=>v.id===row.dataset.eventId);if(x&&e.target.classList.contains("event-trigger"))x.trigger=e.target.value;if(x&&e.target.classList.contains("event-action"))x.action=e.target.value;if(x&&e.target.classList.contains("event-target"))x.target=e.target.value.slice(0,120);saveQuiet()});
 $("#events").addEventListener("click",e=>{const b=e.target.closest(".remove-event");if(!b)return;const row=b.closest("[data-event-id]");project.events=project.events.filter(x=>x.id!==row.dataset.eventId);renderEvents();saveQuiet()});
 $("#theme-select").addEventListener("change",e=>{project.theme=e.target.value;render();save()});
 $("#move-up").addEventListener("click",()=>move(-1));$("#move-down").addEventListener("click",()=>move(1));
