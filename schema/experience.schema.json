@@ -204,7 +204,8 @@
         },
         "target": {
           "type": "string",
-          "maxLength": 120
+          "maxLength": 120,
+          "description": "For piano.sequence.complete, enter a letter sequence such as ILOVEYOU; optionally append -> Component Name to target a component. For other triggers, enter the target component name or ID."
         }
       }
     }
