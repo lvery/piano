@@ -26,3 +26,20 @@
 .event-burst{animation:studio-event-burst .8s ease both}
 @keyframes studio-event-burst{0%{transform:scale(1);filter:drop-shadow(0 0 0 transparent)}45%{transform:scale(1.07);filter:drop-shadow(0 0 18px currentColor)}100%{transform:scale(1);filter:drop-shadow(0 0 0 transparent)}}
 @media(prefers-reduced-motion:reduce){.event-replay,.event-burst{animation:none!important}}
+
+.asset-library{margin-top:22px;padding-top:20px;border-top:1px solid #ffffff16}
+.asset-library-heading h2{margin:3px 0 6px;font-size:18px}
+.asset-library-heading>p:last-child{margin:0;color:#a99aaa;font-size:11px;line-height:1.6}
+.asset-library h3{margin:18px 0 9px;color:#d9c6d5;font-size:12px;font-weight:600}
+.asset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.asset-grid button{display:flex;min-width:0;min-height:74px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 4px;border:1px solid #ffffff18;border-radius:9px;background:#ffffff08;color:#e8dce7;cursor:pointer}
+.asset-grid button:hover{border-color:#d9a8bd88;background:#d9a8bd12}
+.asset-grid button svg{width:35px;height:35px;fill:#d9a8bd22;stroke:#e6b9cb;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.asset-grid button span{font-size:10px}
+.background-assets button i{display:block;width:100%;height:26px;border-radius:5px}
+.background-assets .bg-aurora{background:linear-gradient(125deg,#1e2a50,#7b648f,#d49eae)}
+.background-assets .bg-stars{background:radial-gradient(circle at 25% 30%,#fff 1px,transparent 2px),linear-gradient(140deg,#10172f,#3b315c)}
+.background-assets .bg-sunset{background:linear-gradient(160deg,#f6c9a3,#bd7890,#55446f)}
+.background-assets .bg-blush{background:linear-gradient(135deg,#f6dfe7,#d9a8bd)}
+.background-assets .bg-paper{background:linear-gradient(135deg,#f1e5d1,#cbb99f)}
+@media(max-width:980px){.asset-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
