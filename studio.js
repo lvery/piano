@@ -59,7 +59,7 @@ function add(type){
  project.components.push(x);selectedId=x.id;render();save();
 }
 function update(field,value){
- const x=selected();if(!x)return;
+ const x=selected();if(!x||x.locked)return;
  if(field==="image")x.image=safeImage(value);else if(field==="svgPreset")x.svgPreset=value;else if(field==="backgroundPreset")x.backgroundPreset=value;else if(field==="animation")x.animation=value;
  else if(field==="color"||field==="accent")x[field]=safeColor(value,x[field]);
  else if(field==="size")x.size=Math.min(64,Math.max(12,Number(value)||20));
