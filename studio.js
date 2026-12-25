@@ -8,7 +8,7 @@ const defaults=()=>({schemaVersion:1,id:makeId(),title:"写给特别的你",them
 {id:makeId(),type:"text",name:"开场文字",content:"有些话，打字太轻，开口太难。\n让每一个琴键，替你说一句喜欢。",color:"#f8edf4",accent:"#d9a8bd",align:"center",size:17},
 {id:makeId(),type:"piano",name:"钢琴体验",content:"亲手弹奏这段旋律，看看藏在音符里的心意。",color:"#f8edf4",accent:"#d9a8bd",align:"center",size:20},
 {id:makeId(),type:"button",name:"继续按钮",content:"开启这封情书",color:"#fff4fa",accent:"#d9a8bd",align:"center",size:16}],
-events:[{id:makeId(),trigger:"scene.enter",action:"text.show",target:"开场文字"},{id:makeId(),trigger:"piano.sequence.complete",action:"scene.reveal",target:"最终告白"}]});
+events:[{id:makeId(),trigger:"scene.enter",action:"text.show",target:"开场文字"},{id:makeId(),trigger:"piano.sequence.complete",action:"scene.reveal",target:"ILOVEYOU"}]});
 let project=load(),selectedId=project.components[0]?.id||null;
 function safeColor(v,f){return /^#[0-9a-f]{6}$/i.test(v||"")?v:f}
 function safeImage(v){try{const u=new URL(v);return u.protocol==="https:"?u.href:""}catch{return ""}}
